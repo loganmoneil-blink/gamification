@@ -3,530 +3,737 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OSHA Safety Quiz</title>
-<link href="https://fonts.googleapis.com/css2?family=Black+Ops+One&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<title>GMR Safety Protocol Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
   :root {
-    --green: #03390f;
-    --lime: #CFFF71;
-    --red: #D8315B;
+    --navy: #003974;
+    --navy-dark: #002555;
+    --red: #ED1C24;
+    --amber: #FAAB53;
     --white: #ffffff;
+    --off-white: #f4f6fa;
+    --gray-100: #e8ecf2;
+    --gray-200: #d0d7e3;
+    --gray-400: #8c9ab0;
+    --gray-600: #4a5568;
+    --gray-800: #1e2a3a;
+    --green: #1a7a4a;
+    --green-bg: #e6f5ee;
+    --green-text: #0d5c36;
+    --red-bg: #fdf0f0;
+    --red-text: #a31010;
   }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
+ 
   body {
-    background: var(--white);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Barlow', sans-serif;
+    background: var(--off-white);
+    color: var(--gray-800);
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 24px 16px;
   }
-
-  /* HEADER */
-  header {
-    width: 100%;
-    max-width: 860px;
+ 
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--navy);
+    padding: 0;
+  }
+  .header-stripe { background: var(--red); height: 4px; }
+  .header-inner {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 28px;
+    gap: 16px;
+    padding: 14px 24px;
   }
-
-  .logo {
-    font-family: 'Black Ops One', cursive;
-    font-size: 1.5rem;
-    color: var(--green);
+  .logo-badge {
+    background: var(--red);
+    color: white;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 20px;
+    padding: 6px 12px;
+    border-radius: 5px;
     letter-spacing: 1px;
+    flex-shrink: 0;
   }
-
-  .logo span {
-    background: var(--green);
-    color: var(--lime);
-    padding: 2px 8px;
-    border-radius: 4px;
-    margin-right: 6px;
-  }
-
-  .progress-wrap {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 4px;
-  }
-
-  .progress-label {
-    font-size: 0.75rem;
+  .header-text .company {
+    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 700;
-    color: var(--green);
+    font-size: 16px;
+    color: white;
+    letter-spacing: 0.5px;
     text-transform: uppercase;
-    letter-spacing: 1px;
   }
-
-  .progress-bar-outer {
-    width: 160px;
-    height: 10px;
-    background: #e0e0e0;
-    border-radius: 99px;
+  .header-text .division {
+    font-size: 11px;
+    color: var(--amber);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .header-title {
+    margin-left: auto;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+    letter-spacing: 0.5px;
+  }
+  .header-title span { color: var(--amber); }
+ 
+  /* ── LAYOUT ── */
+  main {
+    flex: 1;
+    max-width: 620px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 20px 60px;
+  }
+ 
+  /* ── PROGRESS ── */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .progress-count {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-600);
+  }
+  .progress-cat {
+    font-size: 11px;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: white;
+    background: var(--navy);
+    transition: background 0.3s;
+  }
+  .progress-track {
+    height: 6px;
+    background: var(--gray-100);
+    border-radius: 3px;
     overflow: hidden;
   }
-
-  .progress-bar-inner {
+  .progress-fill {
     height: 100%;
-    background: var(--green);
-    border-radius: 99px;
+    background: var(--navy);
+    border-radius: 3px;
     transition: width 0.4s ease;
   }
-
-  /* SCORE BADGE */
-  .score-badge {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--green);
-    background: var(--lime);
-    border-radius: 99px;
-    padding: 4px 14px;
-    margin-left: 12px;
-    white-space: nowrap;
+ 
+  /* ── SCORE PILLS ── */
+  .score-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
   }
-
-  /* CARD */
-  .quiz-card {
-    background: var(--white);
-    border: 3px solid var(--green);
+  .score-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 14px;
     border-radius: 20px;
-    max-width: 860px;
-    width: 100%;
-    padding: 36px 40px 32px;
-    box-shadow: 6px 6px 0 var(--green);
-    animation: slideIn 0.35s ease;
+    border: 1.5px solid transparent;
   }
-
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(18px); }
-    to   { opacity: 1; transform: translateY(0); }
+  .pill-c { background: var(--green-bg); color: var(--green-text); border-color: #a8dbbf; }
+  .pill-m { background: var(--red-bg); color: var(--red-text); border-color: #f5b8b8; }
+  .pill-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .pill-c .pill-dot { background: var(--green); }
+  .pill-m .pill-dot { background: var(--red); }
+ 
+  /* ── CARD ── */
+  .card-scene {
+    perspective: 900px;
+    margin-bottom: 20px;
+    cursor: pointer;
   }
-
-  .question-num {
-    font-size: 0.75rem;
+  .card-inner {
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    min-height: 220px;
+  }
+  .card-inner.flipped { transform: rotateY(180deg); }
+ 
+  .card-face {
+    position: absolute;
+    inset: 0;
+    backface-visibility: hidden;
+    border-radius: 12px;
+    padding: 24px;
+    background: white;
+    border: 1px solid var(--gray-100);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.07);
+    display: flex;
+    flex-direction: column;
+  }
+  .card-back { transform: rotateY(180deg); background: var(--off-white); }
+ 
+  .card-cat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .cat-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .cat-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--gray-400);
+  }
+  .card-number {
+    margin-left: auto;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--gray-400);
+  }
+ 
+  .card-question {
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--gray-800);
+    flex: 1;
+  }
+  .card-hint {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--gray-400);
+  }
+  .hint-icon {
+    width: 18px; height: 18px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 9px;
+    color: var(--gray-400);
+    flex-shrink: 0;
+  }
+ 
+  .back-label {
+    font-size: 10px;
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    color: var(--red);
-    margin-bottom: 10px;
-  }
-
-  .question-text {
-    font-family: 'Black Ops One', cursive;
-    font-size: clamp(1.1rem, 2.5vw, 1.45rem);
-    color: var(--green);
-    line-height: 1.35;
-    margin-bottom: 28px;
-  }
-
-  /* OPTIONS GRID */
-  .options-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 14px;
-  }
-
-  @media (max-width: 540px) {
-    .options-grid { grid-template-columns: 1fr; }
-    .quiz-card { padding: 24px 18px; }
-  }
-
-  .option-btn {
-    background: var(--white);
-    border: 2.5px solid var(--green);
-    border-radius: 12px;
-    padding: 18px 20px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: var(--green);
-    cursor: pointer;
-    text-align: left;
-    line-height: 1.4;
-    transition: background 0.15s, border-color 0.15s, transform 0.1s, box-shadow 0.15s;
-    position: relative;
-  }
-
-  .option-btn:hover:not(:disabled) {
-    background: var(--lime);
-    border-color: var(--green);
-    transform: translateY(-2px);
-    box-shadow: 3px 3px 0 var(--green);
-  }
-
-  .option-btn:focus-visible {
-    outline: 3px solid var(--red);
-    outline-offset: 2px;
-  }
-
-  .option-btn.correct {
-    background: var(--lime);
-    border-color: var(--green);
-    font-weight: 700;
-  }
-
-  .option-btn.wrong {
-    background: #fde0e6;
-    border-color: var(--red);
-    color: var(--red);
-    font-weight: 700;
-  }
-
-  .option-btn:disabled { cursor: default; }
-
-  /* FEEDBACK */
-  .feedback-bar {
-    margin-top: 22px;
-    border-radius: 10px;
-    padding: 14px 18px;
-    font-size: 0.9rem;
-    font-weight: 600;
-    display: none;
-    align-items: flex-start;
-    gap: 10px;
-    line-height: 1.45;
-  }
-
-  .feedback-bar.show { display: flex; }
-
-  .feedback-bar.correct-fb {
-    background: var(--lime);
-    color: var(--green);
-    border: 2px solid var(--green);
-  }
-
-  .feedback-bar.wrong-fb {
-    background: #fde0e6;
-    color: #8b0a2a;
-    border: 2px solid var(--red);
-  }
-
-  .feedback-icon { font-size: 1.2rem; flex-shrink: 0; }
-
-  /* NEXT BUTTON */
-  .next-btn {
-    display: block;
-    margin: 24px auto 0;
-    background: var(--green);
-    color: var(--lime);
-    border: none;
-    border-radius: 10px;
-    font-family: 'Black Ops One', cursive;
-    font-size: 1rem;
-    padding: 14px 40px;
-    cursor: pointer;
-    letter-spacing: 1px;
-    transition: background 0.15s, transform 0.1s;
-    box-shadow: 3px 3px 0 var(--lime), 3px 3px 0 2px var(--green);
-  }
-
-  .next-btn:hover { background: #055a18; transform: translateY(-2px); }
-  .next-btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
-  .next-btn:disabled { display: none; }
-
-  /* RESULT SCREEN */
-  #result-screen {
-    display: none;
-    background: var(--white);
-    border: 3px solid var(--green);
-    border-radius: 20px;
-    max-width: 640px;
-    width: 100%;
-    padding: 48px 40px;
-    box-shadow: 6px 6px 0 var(--green);
-    text-align: center;
-    animation: slideIn 0.4s ease;
-  }
-
-  .result-helmet {
-    font-size: 4rem;
+    letter-spacing: 1.5px;
+    color: var(--gray-400);
     margin-bottom: 12px;
   }
-
-  .result-title {
-    font-family: 'Black Ops One', cursive;
-    font-size: clamp(1.4rem, 4vw, 2.2rem);
-    color: var(--green);
-    line-height: 1.2;
-    margin-bottom: 6px;
+  .card-answer {
+    font-size: 15px;
+    line-height: 1.65;
+    color: var(--gray-800);
+    flex: 1;
   }
-
-  .result-score-line {
-    font-size: 1rem;
-    color: #555;
-    margin-bottom: 20px;
+  .card-answer strong {
+    color: var(--navy);
+    font-weight: 600;
   }
-
-  .result-score-line strong { color: var(--green); }
-
-  .result-badge {
-    display: inline-block;
-    background: var(--green);
-    color: var(--lime);
-    font-family: 'Black Ops One', cursive;
-    font-size: 1.3rem;
-    padding: 12px 28px;
+ 
+  /* ── GRADE BUTTONS ── */
+  .grade-wrap {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+    visibility: hidden;
+    transition: opacity 0.2s;
+  }
+  .grade-wrap.visible { visibility: visible; }
+  .btn-got, .btn-missed {
+    padding: 14px;
+    border-radius: 10px;
+    font-family: 'Barlow', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.15s, opacity 0.15s;
+  }
+  .btn-got { background: var(--green-bg); color: var(--green-text); border: 1.5px solid #a8dbbf; }
+  .btn-missed { background: var(--red-bg); color: var(--red-text); border: 1.5px solid #f5b8b8; }
+  .btn-got:hover { background: #c8ebda; }
+  .btn-missed:hover { background: #fad8d8; }
+  .btn-got:active, .btn-missed:active { transform: scale(0.97); opacity: 0.85; }
+ 
+  .btn-icon { font-size: 16px; }
+ 
+  .skip-row {
+    display: flex;
+    justify-content: flex-end;
+  }
+  .btn-skip {
+    background: none;
+    border: none;
+    font-family: 'Barlow', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-400);
+    cursor: pointer;
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+  }
+  .btn-skip:hover { color: var(--gray-800); }
+ 
+  /* ── RESULT SCREEN ── */
+  #result-view { display: none; }
+ 
+  .result-hero {
+    background: var(--navy);
     border-radius: 12px;
-    margin-bottom: 18px;
-    letter-spacing: 1px;
+    padding: 32px 24px;
+    text-align: center;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
   }
-
-  .result-description {
-    font-size: 0.93rem;
-    color: #444;
-    line-height: 1.6;
-    max-width: 420px;
-    margin: 0 auto 28px;
+  .result-hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
   }
-
-  .restart-btn {
-    background: var(--red);
-    color: var(--white);
+  .result-hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(237,28,36,0.15);
+  }
+  .result-pct {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 72px;
+    font-weight: 800;
+    color: white;
+    line-height: 1;
+    position: relative; z-index: 1;
+  }
+  .result-pct span { color: var(--amber); }
+  .result-fraction {
+    font-size: 16px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    position: relative; z-index: 1;
+  }
+  .result-grade {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--amber);
+    margin-top: 12px;
+    position: relative; z-index: 1;
+  }
+  .result-msg {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    margin-top: 4px;
+    position: relative; z-index: 1;
+  }
+ 
+  .breakdown-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+  }
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .breakdown-item {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .bd-cat {
+    font-size: 11px;
+    color: var(--gray-400);
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .bd-score {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--gray-800);
+  }
+  .bd-bar {
+    height: 3px;
+    background: var(--gray-100);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+  }
+  .bd-bar-fill {
+    height: 100%;
+    border-radius: 2px;
+    background: var(--green);
+  }
+ 
+  .missed-section { margin-bottom: 28px; }
+  .missed-title {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--gray-400);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .missed-badge {
+    background: var(--red-bg);
+    color: var(--red-text);
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-weight: 600;
+  }
+  .missed-item {
+    background: white;
+    border: 1px solid var(--gray-100);
+    border-left: 3px solid var(--red);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin-bottom: 8px;
+  }
+  .missed-q {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray-800);
+    margin-bottom: 4px;
+  }
+  .missed-a {
+    font-size: 12px;
+    color: var(--gray-600);
+    line-height: 1.5;
+  }
+ 
+  .btn-restart {
+    width: 100%;
+    padding: 16px;
+    background: var(--navy);
+    color: white;
     border: none;
     border-radius: 10px;
-    font-family: 'Black Ops One', cursive;
-    font-size: 1rem;
-    padding: 14px 36px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
     cursor: pointer;
-    letter-spacing: 1px;
-    box-shadow: 3px 3px 0 #8b0a2a;
-    transition: background 0.15s, transform 0.1s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: background 0.2s, transform 0.15s;
   }
-
-  .restart-btn:hover { background: #b8274c; transform: translateY(-2px); }
-  .restart-btn:focus-visible { outline: 3px solid var(--green); outline-offset: 2px; }
-
-  /* SCORE STARS */
-  .score-stars {
-    font-size: 1.5rem;
-    letter-spacing: 4px;
-    margin-bottom: 16px;
-    min-height: 32px;
+  .btn-restart:hover { background: var(--navy-dark); }
+  .btn-restart:active { transform: scale(0.98); }
+ 
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy-dark);
+    text-align: center;
+    padding: 14px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    letter-spacing: 0.5px;
+  }
+ 
+  @media (max-width: 480px) {
+    .header-title { display: none; }
+    main { padding: 20px 14px 48px; }
+    .card-question { font-size: 15px; }
+    .result-pct { font-size: 56px; }
+    .breakdown-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-
-<header>
-  <div class="logo"><span>⚠</span>OSHA QUIZ</div>
-  <div class="progress-wrap">
-    <div class="progress-label">Question <span id="q-num">1</span> of 10</div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="progress-bar-outer" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="10" aria-label="Quiz progress">
-        <div class="progress-bar-inner" id="progress-fill" style="width:0%"></div>
-      </div>
-      <div class="score-badge" aria-live="polite">Score: <span id="score-display">0</span></div>
+ 
+<header class="site-header">
+  <div class="header-stripe"></div>
+  <div class="header-inner">
+    <span class="logo-badge">GMR</span>
+    <div class="header-text">
+      <div class="company">Global Medical Response</div>
+      <div class="division">Shared Services, LLC</div>
     </div>
+    <div class="header-title">Safety Protocol <span>Quiz</span></div>
   </div>
 </header>
-
-<!-- QUIZ CARD -->
-<div class="quiz-card" id="quiz-card" aria-live="polite">
-  <div class="question-num" id="question-num">Question 1 / 10</div>
-  <div class="question-text" id="question-text"></div>
-  <div class="options-grid" id="options-grid" role="group" aria-label="Answer choices"></div>
-  <div class="feedback-bar" id="feedback-bar" role="alert">
-    <span class="feedback-icon" id="feedback-icon"></span>
-    <span id="feedback-text"></span>
+ 
+<main>
+ 
+  <!-- QUIZ VIEW -->
+  <div id="quiz-view">
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span class="progress-count" id="prog-count">1 of 20</span>
+        <span class="progress-cat" id="prog-cat" style="background:var(--navy)">—</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill" style="width:0%"></div>
+      </div>
+    </div>
+ 
+    <div class="score-row">
+      <div class="score-pill pill-c"><span class="pill-dot"></span><span id="pill-c">0 correct</span></div>
+      <div class="score-pill pill-m"><span class="pill-dot"></span><span id="pill-m">0 missed</span></div>
+    </div>
+ 
+    <div class="card-scene" id="card-scene" onclick="flipCard()">
+      <div class="card-inner" id="card-inner">
+        <div class="card-face" id="card-front">
+          <div class="card-cat">
+            <span class="cat-dot" id="cat-dot"></span>
+            <span class="cat-label" id="cat-label">—</span>
+            <span class="card-number" id="card-num">1 / 20</span>
+          </div>
+          <div class="card-question" id="card-q">Loading…</div>
+          <div class="card-hint">
+            <span class="hint-icon">↻</span>
+            Tap card to reveal answer
+          </div>
+        </div>
+        <div class="card-face card-back">
+          <div class="back-label">Answer</div>
+          <div class="card-answer" id="card-a"></div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="grade-wrap" id="grade-wrap">
+      <button class="btn-got" onclick="grade(true)">
+        <span class="btn-icon">✓</span> Got it
+      </button>
+      <button class="btn-missed" onclick="grade(false)">
+        <span class="btn-icon">✕</span> Missed it
+      </button>
+    </div>
+ 
+    <div class="skip-row">
+      <button class="btn-skip" onclick="skipCard()">Skip → </button>
+    </div>
   </div>
-  <button class="next-btn" id="next-btn" disabled aria-label="Next question">Next →</button>
-</div>
-
-<!-- RESULT SCREEN -->
-<div id="result-screen" role="main" aria-label="Quiz results">
-  <div class="result-helmet" id="result-emoji" aria-hidden="true">🦺</div>
-  <div class="score-stars" id="score-stars" aria-hidden="true"></div>
-  <div class="result-title" id="result-title">Safety Champion!</div>
-  <div class="result-score-line">You scored <strong id="final-score">0</strong> out of <strong>10</strong></div>
-  <div class="result-badge" id="result-badge">THE LOCKOUT LEGEND</div>
-  <div class="result-description" id="result-description"></div>
-  <button class="restart-btn" onclick="startQuiz()">Try Again ↺</button>
-</div>
-
+ 
+  <!-- RESULT VIEW -->
+  <div id="result-view">
+    <div class="result-hero">
+      <div class="result-pct" id="res-pct">—<span>%</span></div>
+      <div class="result-fraction" id="res-frac">— of 20 correct</div>
+      <div class="result-grade" id="res-grade">—</div>
+      <div class="result-msg" id="res-msg">—</div>
+    </div>
+ 
+    <div class="breakdown-title">Score by category</div>
+    <div class="breakdown-grid" id="breakdown-grid"></div>
+ 
+    <div class="missed-section" id="missed-section"></div>
+ 
+    <button class="btn-restart" onclick="init()">
+      ↺ &nbsp; Retake quiz
+    </button>
+  </div>
+ 
+</main>
+ 
+<footer>
+  GMR Shared Services, LLC &nbsp;·&nbsp; Safety Protocol Quiz &nbsp;·&nbsp; Reference aid only — always follow your full written policy
+</footer>
+ 
 <script>
-  const questions = [
-    {
-      q: "What color is an OSHA-required safety data sheet (SDS) header typically formatted to indicate a hazardous chemical?",
-      options: ["Any color the employer chooses", "Standardized with a 16-section format regardless of color", "Always printed in red ink", "Must be laminated and orange"],
-      correct: 1,
-      explanation: "OSHA's Hazard Communication Standard (HCS) requires SDS to follow a standardized 16-section format. Color is not mandated — the format and content are what matter."
-    },
-    {
-      q: "Under OSHA's Lockout/Tagout (LOTO) standard, when must energy control procedures be used?",
-      options: ["Only when working on electrical equipment", "Whenever servicing or maintaining equipment where unexpected energization could injure a worker", "Only in manufacturing facilities with 50+ employees", "Only if the equipment was made before 1990"],
-      correct: 1,
-      explanation: "29 CFR 1910.147 requires LOTO procedures any time servicing or maintenance could expose workers to injury from unexpected energization, startup, or release of stored energy."
-    },
-    {
-      q: "What is the permissible exposure limit (PEL) for noise established by OSHA as an 8-hour time-weighted average?",
-      options: ["85 decibels (dB)", "90 decibels (dB)", "95 decibels (dB)", "100 decibels (dB)"],
-      correct: 1,
-      explanation: "OSHA's PEL for noise is 90 dB as an 8-hour TWA. At 85 dB, a hearing conservation program must be implemented, but 90 dB is the enforceable PEL."
-    },
-    {
-      q: "Which agency publishes the NIOSH Pocket Guide to Chemical Hazards, often referenced alongside OSHA standards?",
-      options: ["EPA (Environmental Protection Agency)", "NIOSH (National Institute for Occupational Safety and Health)", "FEMA (Federal Emergency Management Agency)", "CDC Bureau of Workplace Safety"],
-      correct: 1,
-      explanation: "NIOSH — part of the CDC — publishes the Pocket Guide. NIOSH sets Recommended Exposure Limits (RELs) which are often more protective than OSHA's PELs."
-    },
-    {
-      q: "Under OSHA's fall protection standard for general industry, at what height above a lower level must workers be protected from falls?",
-      options: ["4 feet", "6 feet", "8 feet", "10 feet"],
-      correct: 0,
-      explanation: "For general industry (29 CFR 1910.23), OSHA requires fall protection when workers are exposed to falls of 4 feet or more. Construction uses a 6-foot threshold."
-    },
-    {
-      q: "What does the 'Right to Know' provision of OSHA's Hazard Communication Standard give workers?",
-      options: ["The right to refuse any task they consider unsafe without penalty", "Access to information about hazardous chemicals in their workplace", "The right to inspect their employer's OSHA 300 log at any time", "Guaranteed OSHA inspection within 24 hours of a complaint"],
-      correct: 1,
-      explanation: "The Hazard Communication Standard (HCS, 29 CFR 1910.1200) gives workers the right to know about hazards through labels, SDS, and training — not a blanket task refusal right."
-    },
-    {
-      q: "An OSHA 300 Log must be posted in the workplace each year during which period?",
-      options: ["January 1 – March 31", "February 1 – April 30", "March 1 – May 31", "April 1 – June 30"],
-      correct: 1,
-      explanation: "Employers must post the OSHA 300A Summary (a summary of the 300 Log) from February 1 through April 30 each year in a visible location in the workplace."
-    },
-    {
-      q: "Which class of hard hat is designed to protect against electrical hazards up to 20,000 volts?",
-      options: ["Class A", "Class B", "Class C", "Class G"],
-      correct: 1,
-      explanation: "Class B hard hats protect against high-voltage electrical hazards up to 20,000 volts. Class E (formerly Class B) is the current ANSI terminology but OSHA references still use 'Class B.'"
-    },
-    {
-      q: "Under OSHA's Confined Space standard, what is the minimum atmospheric oxygen level considered 'immediately dangerous to life or health' (IDLH)?",
-      options: ["Below 19.5%", "Below 16%", "Below 14%", "Below 10%"],
-      correct: 1,
-      explanation: "OSHA defines an IDLH oxygen-deficient atmosphere as below 16% oxygen. A permit-required confined space atmosphere below 19.5% O₂ requires special precautions, but IDLH threshold is 16%."
-    },
-    {
-      q: "What is the maximum weight OSHA recommends a single worker lift manually without a mechanical aid under the NIOSH lifting equation guidelines?",
-      options: ["25 lbs (11 kg)", "35 lbs (16 kg)", "50 lbs (23 kg)", "75 lbs (34 kg)"],
-      correct: 1,
-      explanation: "The NIOSH Revised Lifting Equation sets the Recommended Weight Limit (RWL) reference constant at 35 lbs (51 lbs in ideal conditions). OSHA widely references 35 lbs as the single-lift guideline."
-    }
-  ];
-
-  const rewards = [
-    { min: 10, emoji: "🏆", title: "PERFECT SAFETY SCORE!", badge: "THE HARD HAT HERO", desc: "You're the mythical guardian of the PPE closet. OSHA inspectors weep tears of joy in your presence. Workers feel safer just knowing you're on-site." },
-    { min: 8,  emoji: "🦺", title: "Safety All-Star!", badge: "THE LOCKOUT LEGEND", desc: "You've mastered the arts of hazard communication and fall protection. Your energy control procedures are the stuff of safety folklore." },
-    { min: 6,  emoji: "🔒", title: "Solid Safety Instincts!", badge: "CAPTAIN COMPLIANCE", desc: "You know your way around an SDS and you've never once forgotten your PPE. A few more study sessions and you'll be unstoppable." },
-    { min: 4,  emoji: "🪖", title: "Getting There!", badge: "THE CAUTIOUS ROOKIE", desc: "You're building your safety toolkit. Your heart's in the right place — now it's time to review those PELs and confined space rules." },
-    { min: 0,  emoji: "📋", title: "Safety Needs Some Love", badge: "THE HAZARD IDENTIFIER", desc: "You can identify a hazard — you just walked right into one on this quiz! Don't worry: every safety pro starts somewhere. Review and retry!" }
-  ];
-
-  let currentQ = 0;
-  let score = 0;
-  let answered = false;
-
-  function startQuiz() {
-    currentQ = 0;
-    score = 0;
-    answered = false;
-    document.getElementById('result-screen').style.display = 'none';
-    document.getElementById('quiz-card').style.display = 'block';
-    document.getElementById('score-display').textContent = '0';
-    renderQuestion();
+const CARDS = [
+  {cat:"scene",    q:"What is the first thing you must do before approaching any emergency scene?",
+   a:"Stop and look before approaching — confirm the scene is safe. Never enter until hazards are fully identified."},
+  {cat:"scene",    q:"If a scene feels unsafe, what should you do?",
+   a:"Trust your instincts — retreat immediately. Stage at a safe distance and wait for law enforcement or specialized teams. No patient justifies entering an uncontrolled scene."},
+  {cat:"scene",    q:"When must you reassess scene safety during a call?",
+   a:"Continuously — throughout the entire call. Conditions can change at any time."},
+  {cat:"scene",    q:"What must you communicate to dispatch after your scene size-up?",
+   a:"Scene conditions, number of patients, hazards present, and any resources needed. Keep dispatch updated whenever conditions change."},
+  {cat:"ppe",      q:"What is the correct order to don PPE?",
+   a:"Hand hygiene → gown → mask/respirator → eye protection → gloves (pulled over gown cuffs)."},
+  {cat:"ppe",      q:"What PPE is required for a suspected airborne-precaution patient?",
+   a:"N95 respirator or higher, gloves, gown, and full face shield."},
+  {cat:"ppe",      q:"When removing PPE, what comes off first and why?",
+   a:"Gloves come off first — they are the most contaminated item. Remove glove-to-glove, then skin-to-skin. Always end with hand hygiene."},
+  {cat:"infection",q:"After a needlestick, how long must you wash the site?",
+   a:"Minimum 15 minutes with soap and water. Do not squeeze or suck the wound."},
+  {cat:"infection",q:"Within how many hours must post-exposure prophylaxis (PEP) begin to be most effective for HIV exposure?",
+   a:"Within 2 hours. Same-shift reporting is mandatory — do not delay seeking care."},
+  {cat:"infection",q:"How long must you flush a mucous membrane blood/body fluid exposure?",
+   a:"15 minutes at a running water eyewash station or faucet."},
+  {cat:"vehicle",  q:"When must the ambulance pre-trip inspection be completed?",
+   a:"At the start of every shift. Any deficiency must be reported to Fleet before the unit clears for service."},
+  {cat:"vehicle",  q:"What is the minimum O₂ cylinder pressure required before clearing for service?",
+   a:"500 PSI minimum. Below this, swap the cylinder before going in service."},
+  {cat:"vehicle",  q:"At a red light during a Code 3 response, what must you do?",
+   a:"Come to a complete stop. Visually clear all lanes of traffic before proceeding. Lights and sirens request right of way — they do not grant it."},
+  {cat:"vehicle",  q:"What is the seatbelt rule during patient transport?",
+   a:"All crew and the patient must be properly restrained before the unit moves. No one stands during transport."},
+  {cat:"lifting",  q:"When should you request additional crew for a patient lift?",
+   a:"When the patient weighs more than 250 lbs. Always request help before the lift — never attempt a bariatric lift short-staffed."},
+  {cat:"lifting",  q:"What is correct lifting posture?",
+   a:"Feet shoulder-width apart, bend at the knees (not the waist), keep the load close to your body, and lift with your legs. Never twist your torso to change direction — move your feet instead."},
+  {cat:"hazmat",   q:"What are the three hazmat zones EMS crews must know?",
+   a:"Hot Zone (contaminated — no EMS entry without Level A/B PPE), Warm Zone (decontamination corridor — minimum Level C PPE), Cold Zone (safe staging where EMS treats and transports)."},
+  {cat:"hazmat",   q:"What is the minimum isolation perimeter for a hazmat scene?",
+   a:"300 feet minimum. Always approach from uphill and upwind."},
+  {cat:"workplace",q:"What is the reporting window for any workplace incident at GMR?",
+   a:"Notify your supervisor verbally the same shift, and document in Origami Risk within 24 hours. Report all incidents — including near misses."},
+  {cat:"workplace",q:"What is the first rule of positioning on a potentially violent scene?",
+   a:"Always position yourself closest to the exit. Never let a patient or bystander get between you and the door. Retreat if threatened — never engage physically."},
+]
+ 
+const CAT_LABEL  = {scene:"Scene Safety", ppe:"PPE", infection:"Infection Control", vehicle:"Vehicle Safety", lifting:"Patient Handling", hazmat:"Hazmat", workplace:"Workplace Safety"}
+const CAT_COLOR  = {scene:"#E24B4A", ppe:"#1D9E75", infection:"#0F6E56", vehicle:"#BA7517", lifting:"#7F77DD", hazmat:"#D85A30", workplace:"#1876aa"}
+ 
+let deck = [], idx = 0, correct = 0, missed = 0, isFlipped = false, missedCards = []
+ 
+function shuffle(a) {
+  const b = [...a]
+  for (let i = b.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [b[i], b[j]] = [b[j], b[i]]
   }
-
-  function renderQuestion() {
-    answered = false;
-    const data = questions[currentQ];
-    const total = questions.length;
-
-    document.getElementById('question-num').textContent = `Question ${currentQ + 1} / ${total}`;
-    document.getElementById('q-num').textContent = currentQ + 1;
-    document.getElementById('question-text').textContent = data.q;
-    document.getElementById('progress-fill').style.width = `${(currentQ / total) * 100}%`;
-    document.querySelector('.progress-bar-outer').setAttribute('aria-valuenow', currentQ);
-
-    const grid = document.getElementById('options-grid');
-    grid.innerHTML = '';
-    data.options.forEach((opt, i) => {
-      const btn = document.createElement('button');
-      btn.className = 'option-btn';
-      btn.textContent = opt;
-      btn.setAttribute('aria-label', `Option ${String.fromCharCode(65+i)}: ${opt}`);
-      btn.addEventListener('click', () => handleAnswer(i, btn));
-      grid.appendChild(btn);
-    });
-
-    const fb = document.getElementById('feedback-bar');
-    fb.className = 'feedback-bar';
-    document.getElementById('next-btn').disabled = true;
+  return b
+}
+ 
+function init() {
+  deck = shuffle(CARDS)
+  idx = 0; correct = 0; missed = 0; isFlipped = false; missedCards = []
+  document.getElementById('result-view').style.display = 'none'
+  document.getElementById('quiz-view').style.display = 'block'
+  loadCard()
+}
+ 
+function loadCard() {
+  if (idx >= deck.length) { showResult(); return }
+  const c = deck[idx]
+  isFlipped = false
+ 
+  document.getElementById('card-inner').classList.remove('flipped')
+  document.getElementById('grade-wrap').classList.remove('visible')
+  document.getElementById('card-q').textContent = c.q
+  document.getElementById('card-a').innerHTML = c.a.replace(/\b(minimum|mandatory|never|always|immediately|first|before|do not|must|required)\b/gi, '<strong>$1</strong>')
+  document.getElementById('cat-dot').style.background = CAT_COLOR[c.cat] || '#888'
+  document.getElementById('cat-label').textContent = CAT_LABEL[c.cat] || c.cat
+  document.getElementById('card-num').textContent = (idx + 1) + ' / ' + deck.length
+  document.getElementById('prog-cat').textContent = CAT_LABEL[c.cat] || c.cat
+  document.getElementById('prog-cat').style.background = CAT_COLOR[c.cat] || '#888'
+ 
+  const pct = Math.round((idx / deck.length) * 100)
+  document.getElementById('prog-fill').style.width = pct + '%'
+  document.getElementById('prog-count').textContent = (idx + 1) + ' of ' + deck.length
+  updatePills()
+}
+ 
+function flipCard() {
+  if (isFlipped) return
+  isFlipped = true
+  document.getElementById('card-inner').classList.add('flipped')
+  document.getElementById('grade-wrap').classList.add('visible')
+}
+ 
+function grade(got) {
+  if (got) { correct++ } else { missed++; missedCards.push(deck[idx]) }
+  idx++
+  updatePills()
+  loadCard()
+}
+ 
+function skipCard() { idx++; loadCard() }
+ 
+function updatePills() {
+  document.getElementById('pill-c').textContent = correct + ' correct'
+  document.getElementById('pill-m').textContent = missed + ' missed'
+}
+ 
+function showResult() {
+  document.getElementById('quiz-view').style.display = 'none'
+  document.getElementById('result-view').style.display = 'block'
+ 
+  const total = deck.length
+  const pct = Math.round((correct / total) * 100)
+  let grade = '', msg = ''
+  if (pct >= 90) { grade = 'Excellent'; msg = 'Outstanding safety knowledge.' }
+  else if (pct >= 75) { grade = 'Good'; msg = 'Solid foundation — review any missed items.' }
+  else if (pct >= 60) { grade = 'Needs work'; msg = 'Focus on the protocols highlighted below.' }
+  else { grade = 'Review required'; msg = 'Please review all protocols with your supervisor.' }
+ 
+  document.getElementById('res-pct').innerHTML = pct + '<span>%</span>'
+  document.getElementById('res-frac').textContent = correct + ' of ' + total + ' correct'
+  document.getElementById('res-grade').textContent = grade
+  document.getElementById('res-msg').textContent = msg
+ 
+  // Breakdown by category
+  const catStats = {}
+  deck.forEach(c => {
+    if (!catStats[c.cat]) catStats[c.cat] = { total: 0, missed: 0 }
+    catStats[c.cat].total++
+  })
+  missedCards.forEach(c => { catStats[c.cat].missed++ })
+ 
+  document.getElementById('breakdown-grid').innerHTML = Object.entries(catStats).map(([cat, s]) => {
+    const ok = s.total - s.missed
+    const barPct = Math.round((ok / s.total) * 100)
+    const barColor = barPct === 100 ? 'var(--green)' : barPct >= 60 ? 'var(--amber)' : 'var(--red)'
+    return `<div class="breakdown-item">
+      <div class="bd-cat">${CAT_LABEL[cat] || cat}</div>
+      <div class="bd-score">${ok} / ${s.total} correct</div>
+      <div class="bd-bar"><div class="bd-bar-fill" style="width:${barPct}%;background:${barColor}"></div></div>
+    </div>`
+  }).join('')
+ 
+  // Missed cards review
+  const ms = document.getElementById('missed-section')
+  if (missedCards.length === 0) {
+    ms.innerHTML = '<div style="text-align:center;padding:16px;font-size:14px;color:#1a7a4a;font-weight:600;">&#10003; Perfect — no missed cards to review!</div>'
+  } else {
+    ms.innerHTML = `<div class="missed-title">Review these items <span class="missed-badge">${missedCards.length}</span></div>` +
+      missedCards.map(c => `<div class="missed-item">
+        <div class="missed-q">${c.q}</div>
+        <div class="missed-a">${c.a}</div>
+      </div>`).join('')
   }
-
-  function handleAnswer(index, btn) {
-    if (answered) return;
-    answered = true;
-    const data = questions[currentQ];
-    const allBtns = document.querySelectorAll('.option-btn');
-
-    allBtns.forEach(b => b.disabled = true);
-
-    const fb = document.getElementById('feedback-bar');
-    const fbText = document.getElementById('feedback-text');
-    const fbIcon = document.getElementById('feedback-icon');
-
-    if (index === data.correct) {
-      score++;
-      btn.classList.add('correct');
-      fb.className = 'feedback-bar correct-fb show';
-      fbIcon.textContent = '✅';
-      fbText.textContent = `Correct! ${data.explanation}`;
-    } else {
-      btn.classList.add('wrong');
-      allBtns[data.correct].classList.add('correct');
-      fb.className = 'feedback-bar wrong-fb show';
-      fbIcon.textContent = '❌';
-      fbText.textContent = `Not quite. ${data.explanation}`;
-    }
-
-    document.getElementById('score-display').textContent = score;
-    document.getElementById('next-btn').disabled = false;
-    document.getElementById('next-btn').textContent = currentQ < questions.length - 1 ? 'Next →' : 'See Results →';
-  }
-
-  document.getElementById('next-btn').addEventListener('click', () => {
-    currentQ++;
-    if (currentQ >= questions.length) {
-      showResult();
-    } else {
-      document.getElementById('quiz-card').style.animation = 'none';
-      void document.getElementById('quiz-card').offsetWidth;
-      document.getElementById('quiz-card').style.animation = 'slideIn 0.35s ease';
-      renderQuestion();
-    }
-  });
-
-  function showResult() {
-    document.getElementById('quiz-card').style.display = 'none';
-    const rs = document.getElementById('result-screen');
-    rs.style.display = 'block';
-    document.getElementById('progress-fill').style.width = '100%';
-    document.querySelector('.progress-bar-outer').setAttribute('aria-valuenow', 10);
-    document.getElementById('q-num').textContent = 10;
-
-    const reward = rewards.find(r => score >= r.min);
-    document.getElementById('result-emoji').textContent = reward.emoji;
-    document.getElementById('result-title').textContent = reward.title;
-    document.getElementById('final-score').textContent = score;
-    document.getElementById('result-badge').textContent = reward.badge;
-    document.getElementById('result-description').textContent = reward.desc;
-
-    const stars = '⭐'.repeat(score) + '☆'.repeat(10 - score);
-    document.getElementById('score-stars').textContent = stars;
-  }
-
-  startQuiz();
+ 
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+}
+ 
+init()
 </script>
 </body>
 </html>
